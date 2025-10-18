@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پروژه واهان – Vahan Innovation Proposal</title>
+    <style>
+        /* --- Google Fonts Import --- */
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&family=Poppins:wght@300;400;600&display=swap');
+
+        /* --- Global Styles & Resets --- */
+        :root {
+            --color-gold: #D4AF37;
+            --color-gold-light: #f0c420;
+            --color-dark-bg: #121212;
+            --color-text: #e0e0e0;
+            --color-text-secondary: #a0a0a0;
+            --font-persian: 'Vazirmatn', sans-serif;
+            --font-english: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-persian);
+            background-color: var(--color-dark-bg);
+            color: var(--color-text);
+            line-height: 1.8;
+            overflow-x: hidden;
+            direction: rtl;
+        }
+
+        /* --- Animated Background Canvas --- */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.5;
+        }
+        
+        /* --- Main Container --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+            margin-bottom: 0.5rem;
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--color-text);
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out 0.3s;
+            animation-fill-mode: backwards;
+        }
+
+        .hero .tagline {
+            font-family: var(--font-english);
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: var(--color-text-secondary);
+            animation: fadeInUp 1s ease-out 0.6s;
+            animation-fill-mode: backwards;
+        }
+
+        /* --- Glassmorphism Card Style --- */
+        .card {
+            background: rgba(35, 35, 45, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- Card Content --- */
+        .card h2 {
+            font-size: 1.8rem;
+            color: var(--color-gold-light);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            display: flex;
+            align-items: center;
+        }
+        
+        .card h2 .number-circle {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--color-gold);
+            border-radius: 50%;
+            margin-left: 1rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            flex-shrink: 0;
+        }
+
+        .card p {
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+        
+        .card ul {
+            list-style: none;
+            padding-right: 1.5rem;
+        }
+        
+        .card li {
+            position: relative;
+            margin-bottom: 0.8rem;
+            color: var(--color-text);
+        }
+
+        .card li::before {
+            content: '›';
+            position: absolute;
+            right: -1.5rem;
+            top: -2px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-gold);
+        }
+        
+        .card b, .card strong {
+            color: var(--color-gold-light);
+            font-weight: 600;
+        }
+        
+        /* --- Table Styling --- */
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .styled-table th, .styled-table td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .styled-table thead th {
+            background-color: rgba(212, 175, 55, 0.1);
+            color: var(--color-gold-light);
+            font-weight: 700;
+        }
+
+        .styled-table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+        .styled-table tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- Contact Card --- */
+        .contact-card {
+            text-align: center;
+            border-color: var(--color-gold);
+        }
+        
+        .contact-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-card .title {
+            font-size: 1.1rem;
+            color: var(--color-gold);
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-card p {
+            font-family: var(--font-english);
+            direction: ltr;
+            color: var(--color-text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-card a {
+            color: var(--color-gold-light);
+            text-decoration: none;
+            transition: text-shadow 0.2s;
+        }
+        
+        .contact-card a:hover {
+            text-shadow: 0 0 8px var(--color-gold-light);
+        }
+
+        /* --- Animation for Scroll --- */
+        .hidden {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+            .card h2 {
+                font-size: 1.5rem;
+            }
+            .styled-table {
+                font-size: 0.85rem;
+            }
+            .styled-table th, .styled-table td {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="container">
+        <header class="hero">
+            <h1>پروژه واهان – Vahan</h1>
+            <p class="subtitle">جریان زندگی در زیست سازمانی</p>
+            <p class="tagline">Vahan – Networked Agile Value & Transformation System</p>
+        </header>
+
+        <main>
+            <section class="card hidden">
+                <h2>واهان در فارسی به معنای جریان زنده و پیوسته است؛</h2>
+                <p>و در این طرح، نماد جریان تصمیم، اقدام و بازخورد در سازمان است.</p>
+            </section>
+            
+            <section class="card hidden">
+                <h2>پروژه واهان (Vahan)</h2>
+                <p>سیستم چابک ارزش و تحول در سطح هلدینگ</p>
+                <br>
+                <h3>پروژه واهان – Vahan:</h3>
+                <p>جریان زنده‌ی تصمیم، اقدام و یادگیری در سازمان. سیستمی که بهره‌وری را تسریع، تصمیم‌ها را هوشمند و همکاری را واقعی می‌کند.</p>
+            </section>
+            
+            <section class="card hidden">
+                <h2><span class="number-circle">1</span>معرفی کلی طرح</h2>
+                <p>در پاسخ به چالش مزمن کندی تصمیم‌گیری، ناهماهنگی میان واحدها و فقدان شفافیت در اجرای پروژه‌ها در ساختارهای پیچیده هلدینگ‌های تولیدی–خدماتی، طرح «واهان» به‌عنوان یک سیستم جامع چابک‌سازی تصمیم و اقدام سازمانی طراحی شده است.</p>
+                <p>واهان با تکیه بر اصول Agile Organizational Mindset و فناوری‌های داده‌محور، هدف دارد تا جریان تصمیم، اقدام و بازخورد را در کل زنجیره ارزش سازمان به‌صورت پیوسته، سریع و هماهنگ برقرار کند.</p>
+            </section>
+
+            <section class="card hidden">
+                <h2><span class="number-circle">2</span>هدف اصلی طرح</h2>
+                <ul>
+                    <li>ارتقای بهره‌وری کل سازمان از طریق تسریع تصمیم‌گیری و هماهنگی بین‌واحدی</li>
+                    <li>نهادینه‌سازی فرهنگ یادگیری، همکاری و چابکی سازمانی</li>
+                    <li>ایجاد پلتفرم دیجیتال هوشمند برای تصمیم‌سازی بلادرنگ</li>
+                </ul>
+            </section>
+            
+            <section class="card hidden">
+                <h2><span class="number-circle">3</span>چالش فعلی</h2>
+                <p>در ساختارهای بزرگ مانند گروه صنعتی گلرنگ، تصمیمات حیاتی در میان لایه‌های متعدد مدیریتی و گردش اطلاعات جزیره‌ای به تأخیر می‌افتند.</p>
+                <p>نتیجه، شکاف خطرناک میان استراتژی و اجرا، افزایش هزینه‌های زمانی و انسانی و کاهش نوآوری است.</p>
+            </section>
+
+            <section class="card hidden">
+                <h2><span class="number-circle">4</span>راهکار پیشنهادی: سیستم چابک ارزش و تحول (Vahan System)</h2>
+                <p><b>ساختار مفهومی</b></p>
+                <p>واهان از سه مؤلفه کلیدی تشکیل شده است:</p>
+                <ul>
+                    <li><b>Value Loops (حلقه‌های ارزش):</b> تیم‌های بین‌وظیفه‌ای از نمایندگان تولید، بازاریابی، مالی و فناوری که پروژه‌ها را در چرخه‌های دو‌هفته‌ای اجرا و بازبینی می‌کنند.</li>
+                    <li><b>Agile Dashboard:</b> داشبورد دیجیتال تحت مدیریت گلرنگ سیستم که پیشرفت، بازخورد و شاخص‌های عملکرد را در لحظه نمایش می‌دهد.</li>
+                    <li><b>Agile Coach Network:</b> شبکه‌ای از رهبران چابک داخلی که فرهنگ چابکی، بازخورد و بهبود مستمر را هدایت می‌کنند.</li>
+                </ul>
+            </section>
+
+            <section class="card hidden">
+                <h2><span class="number-circle">5</span>مراحل اجرایی</h2>
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>فاز</th>
+                            <th>اقدام کلیدی</th>
+                            <th>خروجی قابل اندازه‌گیری</th>
+                            <th>بازه زمانی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>طراحی و آموزش تیم‌های چابک</td>
+                            <td>ایجاد ۵ حلقه ارزش پایلوت</td>
+                            <td>۱ ماه</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>استقرار داشبورد و فرآیندها</td>
+                            <td>اتصال واحدها به سیستم واهان</td>
+                            <td>۲ ماه</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>پایش، تحلیل داده و بهبود</td>
+                            <td>گزارش اثربخشی و افزایش بهره‌وری</td>
+                            <td>۳ ماه</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>گسترش سراسری در هلدینگ</td>
+                            <td>یکپارچگی تصمیم‌سازی و اجرا</td>
+                            <td>۶ ماه</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <section class="card hidden">
+                <h2><span class="number-circle">6</span>منابع موردنیاز</h2>
+                <p><b>منابع انسانی:</b></p>
+                <ul>
+                    <li>۵ مدیر میانی آموزش‌دیده به‌عنوان Agile Coach</li>
+                    <li>تیم داده و تحلیل عملکرد گلرنگ سیستم</li>
+                    <li>نمایندگان واحدها در حلقه‌های ارزش</li>
+                </ul>
+                <p><b>منابع فناورانه:</b></p>
+                <ul>
+                    <li>پلتفرم BI و ERP گلرنگ سیستم</li>
+                    <li>Microsoft Teams یا Slack برای ارتباط سریع</li>
+                    <li>نرم‌افزار مدیریت پروژه (Jira / Monday.com)</li>
+                </ul>
+                <p><b>منابع مالی:</b></p>
+                <ul>
+                    <li>بودجه اولیه آموزش و زیرساخت دیجیتال</li>
+                    <li>سرمایه پایلوت ۶ ماهه جهت آزمایش و استقرار</li>
+                </ul>
+            </section>
+            
+            <section class="card hidden">
+                <h2><span class="number-circle">7</span>ارزش‌آفرینی‌های کلان</h2>
+                <p><b>اقتصادی:</b></p>
+                <ul>
+                    <li>کاهش ۴۰٪ زمان تصمیم‌گیری و ۳۰٪ زمان اجرای پروژه‌ها</li>
+                    <li>کاهش هزینه‌های عملیاتی و افزایش بازگشت سرمایه</li>
+                </ul>
+                <p><b>مدیریتی:</b></p>
+                <ul>
+                    <li>حذف ساختار جزیره‌ای و ایجاد شفافیت بین واحدها</li>
+                    <li>هم‌افزایی بین‌وظیفه‌ای و ارتقای هماهنگی در سطح هلدینگ</li>
+                </ul>
+                <p><b>انسانی:</b></p>
+                <ul>
+                    <li>افزایش انگیزه، حس مالکیت و رضایت شغلی کارکنان</li>
+                    <li>رشد مهارت‌های رهبری چابک در مدیران میانی</li>
+                </ul>
+                <p><b>فناورانه:</b></p>
+                <ul>
+                    <li>دیجیتالی‌شدن جریان تصمیم‌سازی</li>
+                    <li>ایجاد اکوسیستم یادگیرنده و هوشمند مبتنی بر داده</li>
+                </ul>
+            </section>
+            
+            <section class="card hidden">
+                <h2><span class="number-circle">8</span>مزیت رقابتی طرح</h2>
+                <ul>
+                    <li>تکیه بر زیرساخت فناورانه‌ی قدرتمند گلرنگ سیستم</li>
+                    <li>بومی‌سازی مفاهیم Agile برای ساختار هلدینگی</li>
+                    <li>قابلیت سنجش اثربخشی با شاخص‌های کمی و کیفی</li>
+                    <li>ترکیب تحول فرهنگی با تحول دیجیتال</li>
+                </ul>
+            </section>
+            
+            <section class="card hidden">
+                <h2><span class="number-circle">9</span>چشم‌انداز نهایی</h2>
+                <p>پروژه واهان، پلی است میان استراتژی و اجرا، داده و تصمیم، انسان و فناوری.</p>
+                <p>با استقرار این سیستم، گروه صنعتی گلرنگ می‌تواند به اولین هلدینگ چابک ایران تبدیل شود . سازمانی پویا، یادگیرنده و هم‌افزا که به‌جای واکنش به تغییر، آن را هدایت می‌کند.</p>
+            </section>
+
+            <section class="card contact-card hidden">
+                <h3>Nazanin Kavousi</h3>
+                <p class="title">Product Concept Designer & Marketing Expert</p>
+                <p>Hasti Aryan Tamin Co.</p>
+                <p><a href="http://hastitaamin.com" target="_blank">Website: hastitaamin.com</a></p>
+                <p><a href="mailto:Kavousi.Nazanin@HastiTamin.com">Email: Kavousi.Nazanin@HastiTamin.com</a></p>
+                <p>Ph.D. in Marketing</p>
+                <p>M.A. in Industrial Design</p>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // --- Particle Network Animation ---
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray;
+
+        // Particle class
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        // Create particle array
+        function init() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 9000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * .4) - .2;
+                let directionY = (Math.random() * .4) - .2;
+                let color = 'rgba(212, 175, 55, 0.8)';
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        // Connect particles
+        function connect() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) +
+                                   ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if (distance < (canvas.width / 7) * (canvas.height / 7)) {
+                        opacityValue = 1 - (distance / 20000);
+                        ctx.strokeStyle = `rgba(212, 175, 55, ${opacityValue})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        // Resize event
+        window.addEventListener('resize', () => {
+            canvas.width = innerWidth;
+            canvas.height = innerHeight;
+            init();
+        });
+
+        init();
+        animate();
+
+        // --- Intersection Observer for Scroll Animations ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
